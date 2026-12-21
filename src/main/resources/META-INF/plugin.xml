@@ -1,0 +1,101 @@
+<idea-plugin>
+  <id>com.ohtoson.contextpack</id>
+  <name>ContextPack - AI Code Context &amp; Secret Masker</name>
+  <vendor url="https://github.com/gaiceson/contextpack-jetbrains">Ohtoson</vendor>
+
+  <description><![CDATA[
+    <p><b>ContextPack</b> turns any file, folder or selection in your JetBrains IDE into an AI-ready context bundle in one click &mdash; a file tree, language-tagged code blocks and an estimated Claude / GPT token count, copied straight to your clipboard for ChatGPT, Claude, Gemini or any other LLM.</p>
+
+    <h3>Free</h3>
+    <ul>
+      <li><b>Right-click</b> a file or folder in the Project view &rarr; <b>Copy AI Context</b> (also in the editor right-click menu, <b>Tools &rarr; ContextPack</b>, or <code>Ctrl+Alt+Shift+C</code>).</li>
+      <li>Outputs a Markdown bundle: summary header, ASCII file tree, and fenced code blocks tagged with the file's language.</li>
+      <li><b>Estimated token count</b> for Claude and GPT, shown in the notification and the live preview dialog.</li>
+      <li>Automatically excludes <code>.gitignore</code>d paths, binary files and build output (<code>.git</code>, <code>build</code>, <code>target</code>, <code>node_modules</code>, <code>.idea</code>, <code>out</code>, <code>.gradle</code>).</li>
+      <li>Up to <b>15 files</b> per bundle.</li>
+    </ul>
+
+    <h3>Pro &mdash; $19 one-time lifetime license</h3>
+    <ul>
+      <li><b>Unlimited files</b> and whole-workspace bundles.</li>
+      <li><b>Automatic secret masking</b> &mdash; API keys, access tokens, JWTs, private key blocks, credentials in URLs, sensitive <code>key = value</code> assignments and every value in <code>.env*</code> files are replaced with <code>[REDACTED]</code> before anything reaches the clipboard.</li>
+      <li><b>Claude XML</b> and <b>JSON</b> output formats for XML-friendly prompts and tooling.</li>
+      <li><b>Prompt wrappers</b> &mdash; one-click Code Review, Bug Hunt and Refactor instruction blocks.</li>
+      <li>Live preview dialog with <b>real-time token re-estimation</b> as you switch format, wrapper or masking.</li>
+      <li>All features work in IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine, CLion, DataGrip and other IntelliJ-based IDEs (2024.1+), Community and Ultimate alike.</li>
+    </ul>
+
+    <p><b>Activate Pro:</b> purchase at <a href="https://gaiceson.gumroad.com/l/contextpack-pro">https://gaiceson.gumroad.com/l/contextpack-pro</a> ($19 one-time), then paste the license key from your Gumroad receipt in <b>Tools &rarr; ContextPack &rarr; Activate Pro License...</b>. The key is verified with the Gumroad License API at most once every 24 hours; Pro keeps working offline for up to 7 days after the last successful check. Refunds, disputes and chargebacks lock Pro immediately.</p>
+
+    <p><b>Privacy:</b> ContextPack runs entirely locally. No telemetry, no analytics, no accounts. The only network request is the Gumroad license verification (only after you enter a license key, and at most once per day). Your code never leaves your machine except into your own clipboard.</p>
+
+    <p><b>Open source (MIT):</b> <a href="https://github.com/gaiceson/contextpack-jetbrains">github.com/gaiceson/contextpack-jetbrains</a></p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <h3>1.0.0 &mdash; initial release</h3>
+    <ul>
+      <li>Project view / editor right-click and Tools &rarr; ContextPack actions: Copy AI Context, Copy Active File AI Context, Preview AI Context...</li>
+      <li>Markdown output (Free): file tree, language-tagged code blocks, Claude/GPT token estimate, .gitignore and build-output exclusion, 15-file Free limit.</li>
+      <li>Pro ($19 lifetime, Gumroad license): unlimited files, automatic secret masking ([REDACTED]), Claude XML and JSON formats, prompt wrappers (Code Review / Bug Hunt / Refactor), live preview with real-time token re-estimation.</li>
+      <li>Settings page, license activation/verification/deactivation, 7-day offline grace.</li>
+    </ul>
+  ]]></change-notes>
+
+  <idea-version since-build="241"/>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <notificationGroup id="ContextPack" displayType="BALLOON" isLogByDefault="true"/>
+    <applicationService serviceImplementation="com.ohtoson.contextpack.ContextPackSettingsService"/>
+    <applicationService serviceImplementation="com.ohtoson.contextpack.ContextPackLicenseService"/>
+    <applicationConfigurable id="com.ohtoson.contextpack.settings" displayName="ContextPack"
+                             instance="com.ohtoson.contextpack.ContextPackConfigurable"/>
+  </extensions>
+
+  <actions>
+    <action id="ContextPack.CopyContext" class="com.ohtoson.contextpack.actions.CopyContextAction">
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+      <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift C"/>
+    </action>
+
+    <action id="ContextPack.CopyActiveFile" class="com.ohtoson.contextpack.actions.CopyActiveFileAction">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+
+    <action id="ContextPack.Preview" class="com.ohtoson.contextpack.actions.PreviewContextAction">
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+
+    <action id="ContextPack.SelectOutputFormat" class="com.ohtoson.contextpack.actions.SelectOutputFormatAction"/>
+    <action id="ContextPack.SelectPromptWrapper" class="com.ohtoson.contextpack.actions.SelectPromptWrapperAction"/>
+    <action id="ContextPack.ActivateLicense" class="com.ohtoson.contextpack.actions.LicenseActions$ActivateLicenseAction"/>
+    <action id="ContextPack.VerifyLicense" class="com.ohtoson.contextpack.actions.LicenseActions$VerifyLicenseAction"/>
+    <action id="ContextPack.DeactivateLicense" class="com.ohtoson.contextpack.actions.LicenseActions$DeactivateLicenseAction"/>
+    <action id="ContextPack.Upgrade" class="com.ohtoson.contextpack.actions.LicenseActions$UpgradeAction"/>
+    <action id="ContextPack.LicenseStatus" class="com.ohtoson.contextpack.actions.LicenseActions$LicenseStatusAction"/>
+    <action id="ContextPack.OpenSettings" class="com.ohtoson.contextpack.actions.LicenseActions$OpenSettingsAction"/>
+
+    <group id="ContextPack.ToolsGroup" popup="true" text="ContextPack"
+           description="ContextPack - AI Code Context &amp; Secret Masker">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <reference ref="ContextPack.CopyContext"/>
+      <reference ref="ContextPack.CopyActiveFile"/>
+      <reference ref="ContextPack.Preview"/>
+      <separator/>
+      <reference ref="ContextPack.SelectOutputFormat"/>
+      <reference ref="ContextPack.SelectPromptWrapper"/>
+      <separator/>
+      <reference ref="ContextPack.ActivateLicense"/>
+      <reference ref="ContextPack.VerifyLicense"/>
+      <reference ref="ContextPack.DeactivateLicense"/>
+      <reference ref="ContextPack.LicenseStatus"/>
+      <reference ref="ContextPack.Upgrade"/>
+      <separator/>
+      <reference ref="ContextPack.OpenSettings"/>
+    </group>
+  </actions>
+</idea-plugin>

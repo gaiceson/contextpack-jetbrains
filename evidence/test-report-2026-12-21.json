@@ -1,0 +1,489 @@
+{
+  "generatedAt": "2026-12-21 (KST)",
+  "jdk": "Temurin 17.0.21.1+2",
+  "gradle": "9.9.4",
+  "intellijPlatformGradlePlugin": "2.20.1",
+  "baseIde": "IntelliJ IDEA Community 2024.1.7 (IC-241.19416.15)",
+  "plugin": {
+    "id": "com.ohtoson.contextpack",
+    "version": "1.0.0",
+    "sinceBuild": "241",
+    "untilBuild": "(unset, open-ended)"
+  },
+  "artifact": {
+    "path": "build/distributions/contextpack-jetbrains-1.0.0.zip",
+    "size_bytes": 115178,
+    "sha256": "89275b8c0c68d95827833cee50ffabb871f042e50592d47c00499cde3f92e9cc"
+  },
+  "tests": {
+    "total": 76,
+    "passed": 76,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "verifier": {
+    "ide": "IC-241.19416.15",
+    "result": "Compatible",
+    "deprecatedApiUsages": 2,
+    "notes": "Messages.showChooseDialog(Project,String,String,Icon,String[],String) — deprecated, still functional"
+  },
+  "testCases": [
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "freeDoesNotMaskButReportsPotentialSecrets()",
+      "time_s": 0.026,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "excludesGitignoreMatchesAndReportsSkipped()",
+      "time_s": 0.008,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "proAllowsUnlimitedFiles()",
+      "time_s": 0.004,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "bundlesSingleFileWithHeaderTreeAndCodeBlock()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "excludesBuildOutputsEvenWithoutGitignore()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "codeFenceGrowsWhenContentContainsBackticks()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "proJsonOutputParsesWithMiniJson()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "proRespectsMaskSecretsFalse()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "emptyBundleReturnsEmptyOutput()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "gatesPromptWrappersOnFree()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "gatesClaudeXmlAndJsonOnFree()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "respectsExcludePatterns()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "proClaudeXmlOutput()",
+      "time_s": 0.003,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "excludesBinaryTooLargeEmpty()",
+      "time_s": 0.003,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "proPrependsPromptWrappers()",
+      "time_s": 0.003,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "includeTreeAndSummaryCanBeDisabled()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "proMasksSecretsAutomatically()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "dedupesAndSortsPathsDeterministically()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "truncatesToFirst15SortedFilesWhenRequested()",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "reportsZeroPotentialSecretsForCleanCode()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "allowsExactly15FilesOnFreeAndGates16th()",
+      "time_s": 0.003,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.BundlerTest",
+      "name": "proMasksEnvFilesAndRecordsMaskedFile()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.IgnoreMatcherTest",
+      "name": "anchoredPatterns()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.IgnoreMatcherTest",
+      "name": "alwaysIgnoredPatternsAndMultipleSources()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.IgnoreMatcherTest",
+      "name": "doubleStarAndQuestionMark()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.IgnoreMatcherTest",
+      "name": "directoryPatternsIgnoreEverythingBelow()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.IgnoreMatcherTest",
+      "name": "characterClass()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.IgnoreMatcherTest",
+      "name": "negationReIncludes()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.IgnoreMatcherTest",
+      "name": "ignoresCommentsBlankLinesAndSimpleNames()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "revokesRefundedDisputedChargebacked()",
+      "time_s": 0.003,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "revokesEndedFailedCancelledSubscriptions()",
+      "time_s": 0.008,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "reverifySchedule()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "graceRequiresSameKey()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "revokedLocksImmediatelyEvenWithinGrace()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "applyActiveThenOfflineGraceWithinSevenDays()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "rejectsDifferentProduct()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "describeStates()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "keepsActiveForFutureSubscriptionEnd()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "handlesHttpErrors()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "emptyStateIsFree()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "activatesOnValidPurchase()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.LicenseLogicTest",
+      "name": "normalizesKeysAndBuildsBody()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.PluginDescriptorTest",
+      "name": "actionsAndMenuGroups()",
+      "time_s": 0.003,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.PluginDescriptorTest",
+      "name": "pluginIconPresent()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.PluginDescriptorTest",
+      "name": "identityFields()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.PluginDescriptorTest",
+      "name": "descriptionAndChangeNotesAreSubstantial()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.PluginDescriptorTest",
+      "name": "extensionsRegistered()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.PluginDescriptorTest",
+      "name": "compatibility()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksOpenAiKeys()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksSensitiveKeyValueAssignments()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "leavesNonSensitiveNamesAndCodeReferencesAlone()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksGitHubTokens()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksJsonSensitiveFields()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksMultiLinePrivateKeyBlocksAndKeepsLineNumber()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "idempotentOnAlreadyRedactedText()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksCredentialsInUrls()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "envFilesMaskEveryValue()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksQuotedValuesWithSpacesAndCamelCase()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksAnthropicKeys()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "helpers()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksAwsKeyIds()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksJwtAndBearer()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.SecretsTest",
+      "name": "masksGoogleSlackStripeHfNpm()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "emptyTextIsZero()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "typescriptSnippetInReasonableRange()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "formattingHelpers()",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "shortEnglishSentence()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "nonEmptyIsAtLeastOne()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "monotonicAsTextGrows()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "cjkCharactersAreRoughlyOneTokenEach()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TokenizerTest",
+      "name": "surrogatePairsDoNotCrash()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TreeAndLanguagesTest",
+      "name": "buildsAsciiTreeWithDirsAndFiles()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TreeAndLanguagesTest",
+      "name": "singleFileTree()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TreeAndLanguagesTest",
+      "name": "detectsLanguages()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TreeAndLanguagesTest",
+      "name": "binaryDetection()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.contextpack.core.TreeAndLanguagesTest",
+      "name": "normalizesPaths()",
+      "time_s": 0.001,
+      "status": "passed"
+    }
+  ]
+}
